@@ -1,0 +1,218 @@
+/* ===========================================================
+   WEFORM V5 — SaaS & AI studio only.
+   Focused six-project portfolio + always-visible blurred navigation.
+   Original WeForm SVGs, 3D GIF-only hero and brand palette preserved.
+   =========================================================== */
+:root { scroll-padding-top: 114px; }
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+
+/* The header is a BODY child, not inside the clipped hero. This lets
+   position:fixed remain truly visible across every page and section. */
+.site-header,
+body:not(:has(.hero-shell)) .site-header {
+  position: fixed !important;
+  top: 14px !important;
+  left: clamp(12px, 2.2vw, 28px) !important;
+  right: clamp(12px, 2.2vw, 28px) !important;
+  width: auto !important;
+  background: transparent !important;
+  border: none !important;
+  z-index: 1900 !important;
+  pointer-events: none;
+}
+.site-header .header-inner {
+  box-sizing: border-box;
+  max-width: 1180px !important;
+  width: 100% !important;
+  height: 72px !important;
+  padding: 0 clamp(20px, 2.4vw, 32px) !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center;
+  position: relative;
+  border: 1px solid rgba(29,85,230,.15) !important;
+  border-radius: 19px !important;
+  background: rgba(255,255,255,.84) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: 0 8px 28px rgba(8,22,55,.10), inset 0 1px 0 rgba(255,255,255,.70);
+  pointer-events: auto;
+  transition: height .28s ease,background-color .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.site-header.is-scrolled .header-inner {
+  height: 63px !important;
+  border-color: rgba(29,85,230,.15) !important;
+  background: rgba(255,255,255,.94) !important;
+  box-shadow: 0 12px 32px rgba(8,22,55,.13), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.site-header .logo,
+body:not(:has(.hero-shell)) .site-header .logo,
+.site-header .logo .logo-type { color: var(--weform-navy) !important; }
+.site-header .logo .weform-brand-symbol {
+  width: 38px !important;
+  height: 31px !important;
+  content: url('assets/weform-mark-color.svg') !important;
+}
+.site-header .main-nav { gap: clamp(20px,2.65vw,36px) !important; }
+.site-header .main-nav a,
+body:not(:has(.hero-shell)) .site-header .main-nav a,
+.site-header .main-nav a:hover,
+.site-header .main-nav a[aria-current="page"] {
+  color: var(--weform-navy) !important;
+  text-shadow: none !important;
+  font-size: 12px !important;
+  opacity: 1 !important;
+}
+.site-header .main-nav a:hover { color: var(--weform-blue) !important; }
+.site-header .main-nav a::after { background: var(--weform-blue) !important; }
+.site-header .header-cta,
+.site-header .header-cta.btn-dark {
+  color: #fff !important;
+  background: var(--weform-blue) !important;
+  border: 1px solid var(--weform-blue) !important;
+  box-shadow: none !important;
+  min-height: 41px;
+}
+.site-header .header-cta:hover { background: var(--weform-navy) !important; }
+.site-header .nav-toggle { color: var(--weform-navy) !important; cursor: pointer; }
+
+/* Moving the header out of the hero is deliberate. Reclaim its old
+   layout space with comfortable top padding in both contexts. */
+.hero-content { padding-top: clamp(150px, 14vw, 200px) !important; }
+.page-shell main { padding-top: 104px; }
+.page-shell .page-hero { padding-top: clamp(32px, 4vw, 65px); }
+.page-shell .case-study-page { padding-top: clamp(35px, 4vw, 60px); }
+
+/* Section 01 is exactly one 6-card arrangement. The fallback grid uses
+   the same six records, with no oversized second chunk or empty cells. */
+.weform-featured-work { padding-bottom: clamp(65px,6vw,88px) !important; }
+.weform-featured-grid { gap: 0 !important; }
+.weform-mosaic { max-width: 1120px; }
+.weform-mosaic-band.is-wide-first { grid-template-columns: minmax(0,1.58fr) minmax(0,1fr); }
+.weform-mosaic-band.is-reel-first { grid-template-columns: minmax(0,1fr) minmax(0,1.58fr); }
+
+/* Section 02 — ONE hero-size audience feature, not two competing cards. */
+.audience-section { padding-block: clamp(72px,7vw,106px) !important; }
+.audience-section .audience-cards { display:grid !important;grid-template-columns: minmax(0,1fr) !important; }
+.audience-section .audience-card--focus {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  min-height: 480px;
+  padding: clamp(42px, 5.5vw, 78px) !important;
+  background: linear-gradient(112deg,var(--weform-white) 0%,var(--weform-white) 45%,var(--weform-mist) 73%,var(--weform-cyan) 145%) !important;
+  border: 1px solid rgba(29,85,230,.14) !important;
+  border-radius: 27px !important;
+  box-shadow: 0 25px 65px rgba(29,85,230,.08) !important;
+  overflow: hidden;
+}
+.audience-card--focus .audience-text { position: relative; z-index: 3; max-width: 550px !important; }
+.audience-card--focus .audience-text .eyebrow { font-size: 11px; letter-spacing: .15em; }
+.audience-card--focus h3 { font-size: clamp(43px, 5vw, 73px) !important; margin: 20px 0 15px !important; }
+.audience-card--focus .audience-intro {
+  font-size: clamp(14px,1.35vw,17px) !important;
+  color: rgba(8,22,55,.72) !important;
+  line-height: 1.65;
+  max-width: 400px !important;
+  margin: 0 0 22px;
+}
+.audience-card--focus .audience-list {
+  position: relative; z-index: 3;
+  margin: 0;
+  font-size: clamp(13px,1.12vw,15px);
+  line-height: 1.8;
+}
+.audience-card--focus .audience-link { margin-top: 25px !important; }
+.audience-card--focus > img {
+  width: 51% !important;
+  height: 100% !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  object-fit: cover !important;
+  object-position: 50% center !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 23%, #000 58%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 23%, #000 58%) !important;
+}
+.audience-card--focus:hover { transform: translateY(-3px) !important; }
+.audience-card--focus:hover .circle-arrow { background: var(--weform-mint) !important; }
+
+/* Section 03 — keep only 4 company-focused services, now with breathing room. */
+.deliverables-section .deliverables-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: clamp(17px,2vw,27px) !important;
+}
+.deliverables-section .deliverable-card { min-height: 263px !important; padding: clamp(24px,2.7vw,38px) !important; }
+.deliverables-section .deliverable-main h3 { font-size: clamp(23px,2vw,30px) !important; }
+.deliverables-section .deliverable-main p { max-width: 320px; }
+.deliverables-section .service-cta-chip { font-size: 11px !important; }
+
+/* Smaller navigations still stay visible. The menu opens *below* the glass bar. */
+@media(max-width: 820px) {
+  .site-header,body:not(:has(.hero-shell)) .site-header { top: 10px !important; left: 12px !important; right: 12px !important; }
+  .site-header .header-inner,.site-header.is-scrolled .header-inner {
+    height: 62px !important;
+    padding-inline: 18px !important;
+    border-radius: 17px !important;
+  }
+  .site-header .main-nav {
+    position: absolute !important;
+    top: calc(100% + 9px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 20px 22px !important;
+    border: 1px solid rgba(29,85,230,.13) !important;
+    border-radius: 17px !important;
+    background: rgba(255,255,255,.97) !important;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 14px 40px rgba(8,22,55,.15) !important;
+    flex-direction: column;
+    gap: 22px !important;
+    align-items: flex-start;
+  }
+  .site-header .nav-toggle { display: block !important; }
+  .site-header .main-nav:not(.is-open) { display: none !important; }
+  .site-header .main-nav.is-open { display: flex !important; }
+  .site-header .header-cta { margin-left: auto; }
+  .hero-content { padding-top: 155px !important; }
+  .page-shell main { padding-top: 93px; }
+  .audience-section .audience-card--focus { min-height: 430px; padding: 38px !important; }
+  .audience-card--focus h3 { font-size: clamp(43px,5.7vw,59px) !important; }
+  .audience-card--focus > img { width: 54% !important; }
+}
+@media(max-width: 620px) {
+  .site-header .header-inner,.site-header.is-scrolled .header-inner { height: 59px !important; padding-inline: 16px !important; }
+  .site-header .logo .logo-type { font-size: 21px !important; }
+  .site-header .logo .weform-brand-symbol { width: 31px !important; height: 26px !important; }
+  .site-header .header-cta { display: none !important; }
+  .hero-content { padding-top: 135px !important; }
+  .audience-section .audience-card--focus {
+    min-height: auto;
+    display: block !important;
+    padding: 31px 25px 22px !important;
+    border-radius: 20px !important;
+  }
+  .audience-card--focus .audience-text { max-width: none !important; }
+  .audience-card--focus h3 { font-size: 45px !important; margin-top: 16px !important; }
+  .audience-card--focus .audience-intro { font-size: 14px !important; }
+  .audience-card--focus > img {
+    position: relative !important;
+    width: 100% !important;
+    height: 205px !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-top: 24px;
+    border-radius: 14px !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    object-fit: cover !important;
+  }
+  .deliverables-section .deliverables-grid { grid-template-columns: 1fr !important; }
+  .deliverables-section .deliverable-card { min-height: 235px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-header .header-inner,.audience-card--focus { transition: none !important; }
+  html { scroll-behavior: auto !important; }
+}

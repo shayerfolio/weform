@@ -1,0 +1,44 @@
+/* WeForm portfolio edition. Temporary type-only identity while branding is in progress. */
+.logo { gap: 0 !important; }
+.logo .logo-type { display: inline-block; font-size: 23px; letter-spacing: -.075em; line-height: 1; text-transform: uppercase; }
+.logo .logo-type b { font-weight: 850; }
+.weform-featured-work { background: #fff; padding: clamp(76px, 9vw, 126px) 0 90px; }
+.weform-featured-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:34px; }
+.weform-featured-head h2 { max-width:720px; font-size:clamp(36px,4.3vw,62px); line-height:1.08; margin-top:16px; }
+.weform-featured-all { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:800; color:#202a20; white-space:nowrap; padding-bottom:10px; border-bottom:1px solid currentColor; }
+.weform-featured-all:hover span { transform:translate(3px,-3px); }
+.weform-featured-all span { transition:transform .2s ease; }
+.weform-featured-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.weform-featured-card { display:flex; flex-direction:column; gap:13px; border:0; padding:0; margin:0; background:transparent; color:inherit; font:inherit; cursor:pointer; text-align:left; min-width:0; }
+.weform-featured-poster { position:relative; display:block; aspect-ratio:16/9; border-radius:20px; overflow:hidden; background:#e8ede5; }
+.weform-featured-poster img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.22,1,.36,1); }
+.weform-featured-poster::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.18)); pointer-events:none; }
+.weform-featured-card:hover .weform-featured-poster img { transform:scale(1.045); }
+.weform-featured-play { position:absolute; z-index:1; top:50%; left:50%; display:grid; place-items:center; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:#fdfcf7e8; color:#182018; font-size:17px; transition:transform .3s ease; box-shadow:0 6px 24px #1114; }
+.weform-featured-card:hover .weform-featured-play { transform:translate(-50%,-50%) scale(1.1); }
+.weform-featured-meta { display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
+.weform-featured-meta strong { font-size:clamp(17px,1.5vw,23px); letter-spacing:-.05em; }
+.weform-featured-meta small { font-size:11px; color:#737e75; font-weight:600; text-align:right; }
+.product-tile .deliverable-meta .service-cta-chip { background:#eaf8ff!important; color:#081637!important; border-color:#eaf8ff!important; padding:6px 12px!important; white-space:nowrap; font-size:11px!important; font-weight:800!important; }
+.deliverable-card .deliverable-duration { max-width:65%; }
+.direct-email-display { align-self:center; font-weight:800; font-size:13px; color:#333d35; word-break:break-word; }
+.weform-featured-card:focus-visible { outline:3px solid #081637; outline-offset:5px; border-radius:16px; }
+@media(max-width:780px) {
+ .weform-featured-head { align-items:start; flex-direction:column; }
+ .weform-featured-work { padding:70px 0; }
+ .weform-featured-grid { gap:25px 14px; }
+ .weform-featured-poster { border-radius:13px; }
+ .weform-featured-meta { display:block; }
+ .weform-featured-meta strong { display:block; font-size:16px; }
+ .weform-featured-meta small { display:block; text-align:left; margin-top:5px; }
+ .weform-featured-play { width:45px; height:45px; }
+ .logo .logo-type { font-size:19px; }
+}
+@media(max-width:540px) { .weform-featured-grid { grid-template-columns:1fr; } .weform-featured-head h2 { font-size:37px; } }
+@media(prefers-reduced-motion:reduce) { .weform-featured-poster img, .weform-featured-play { transition:none!important; } }
+
+/* An email route is available without completing a form. */
+.contact-overlay-top .weform-direct-email { display:inline-flex; align-items:center; gap:12px; margin-top:13px; border:1px solid #eaf8ff; border-radius:999px; padding:9px 14px; background:#f3f8ed; color:#1b281b; font-size:12px; font-weight:800; text-decoration:none; }
+.contact-overlay-top .weform-direct-email:hover { background:#eaf8ff; }
+.contact-overlay-top .weform-direct-email span { font-size:15px; }
+@media(max-width:600px){ .contact-overlay-top .weform-direct-email { font-size:11px; padding:9px 11px; max-width:100%; overflow-wrap:anywhere; } }
