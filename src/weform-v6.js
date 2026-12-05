@@ -51,9 +51,34 @@
   const show = message => {if(status)status.textContent=message;};
   // app.js includes a legacy email form handler. Prevent it from intercepting
   // Enter presses; the three link actions below are the only send mechanisms.
-  form.addEventListener('submit',event => {
+  // Sends the enquiry straight to the inbox through FormSubmit (no backend
+  // needed). The first message ever sent triggers a one-time activation email.
+  const sendButton=form.querySelector('[data-send-message]');
+  let sending=false;
+  form.addEventListener('submit',async event => {
     event.preventDefault();event.stopImmediatePropagation();
-    show('Choose WhatsApp, LinkedIn or Email below to start the conversation.');
+    if(sending)return;
+    const name=clean(form.elements.name?.value), reply=clean(form.elements.email?.value), notes=clean(form.elements.message?.value);
+    const replyInput=form.elements.email;
+    if(!name||!reply||!notes){show('Please add your name, email and a few words about the project.');(!name?form.elements.name:!reply?replyInput:form.elements.message)?.focus();return;}
+    if(!replyInput.checkValidity()){show('Please enter a valid email address.');replyInput.focus();return;}
+    if(form.elements._honey?.value){show('Thanks! Your message has been sent.');form.reset();return;}
+    sending=true;if(sendButton){sendButton.disabled=true;sendButton.textContent='Sending…';}
+    show('');
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(email),{
+        method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({name,email:reply,message:notes,_subject:'New project enquiry | WeForm',_replyto:reply,_template:'table',_captcha:'false',page:location.href})
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||String(data.success)==='false')throw new Error(data.message||'send failed');
+      form.reset();
+      show('Thanks, '+name.split(' ')[0]+'! Your message is in. We\u2019ll reply to '+reply+' soon.');
+    }catch(err){
+      show('Sorry, the message could not be sent. Please use WhatsApp or Email below; your details are kept in the form.');
+    }finally{
+      sending=false;if(sendButton){sendButton.disabled=false;sendButton.textContent='Send message';}
+    }
   },true);
   for (const anchor of form.querySelectorAll('[data-contact-channel]')) {
     const channel=anchor.dataset.contactChannel;

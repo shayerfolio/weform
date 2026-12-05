@@ -1,0 +1,5 @@
+/* Direct send button for the contact form */
+.weform-honeypot{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.weform-send-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;margin:1rem 0 1.4rem;padding:.95rem 1.4rem;border:0;border-radius:999px;background:#1D55E6;color:#fff;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;transition:opacity .2s,transform .2s}
+.weform-send-btn:hover{transform:translateY(-1px)}
+.weform-send-btn:disabled{opacity:.6;cursor:progress;transform:none}
