@@ -4,14 +4,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="WeForm"/>
+<meta property="og:title" content="WeForm | Motion Design &amp; Video Production Studio"/>
+<meta property="og:description" content="WeForm creates motion design and product video for SaaS and AI companies. Explore explainers, feature videos, and AI creative."/>
+<meta property="og:url" content="https://weform.pages.dev/"/>
+<meta property="og:image" content="https://weform.pages.dev/assets/og-image.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <meta content="#1D55E6" name="theme-color"/>
 <meta content="WeForm creates motion design and product video for SaaS and AI companies. Explore explainers, feature videos, and AI creative." name="description"/>
 <title>WeForm | Motion Design &amp; Video Production Studio</title>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="styles.css" rel="stylesheet"/><link href="enhancements.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/home.css" rel="stylesheet"/>
 <script defer="" src="config.js"></script><script defer="" src="weform-content.js"></script>
-<script defer="" src="app.js"></script>
-<link href="v4.css" rel="stylesheet"/><link href="v5.css" rel="stylesheet"/><script defer="True" src="v4.js"></script><script defer="" src="v5.js"></script><link href="v6.css" rel="stylesheet"/><script defer="" src="v6.js"></script><link href="weform-base.css" rel="stylesheet"/><link crossorigin="" href="https://player.vimeo.com" rel="preconnect"/><link crossorigin="" href="https://i.vimeocdn.com" rel="preconnect"/><link href="weform-theme.css" rel="stylesheet"/><link href="weform-v3.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="weform-brand-v4.css" rel="stylesheet"/><script defer="True" src="weform-hero-v9.js"></script><link href="weform-v5.css" rel="stylesheet"/><link href="weform-v6.css" rel="stylesheet"/><link href="weform-v7.css" rel="stylesheet"/><link href="weform-v8.css" rel="stylesheet"/><link href="weform-v9.css" rel="stylesheet"/><link href="weform-v10.css" rel="stylesheet"/></head>
+<script defer src="js/home.js"></script>
+
+<link crossorigin="" href="https://player.vimeo.com" rel="preconnect"/><link crossorigin="" href="https://i.vimeocdn.com" rel="preconnect"/></head>
 <body>
 <main>
 <!-- 01 / HERO: Two horizontal rows. The images are flat, front-facing posters. -->
@@ -89,7 +100,7 @@
 <header class="contact-overlay-top">
 <div><span class="eyebrow">WEFORM / LET'S CONNECT</span>
 <h2 class="display" id="contactOverlayTitle">Good work starts <span class="muted">with a conversation.</span></h2>
-<p>Tell us a little about your project, then choose how you'd like to reach us. No automated booking.</p>
+<p>Tell us a little about your project and send it straight to our inbox, or pick a channel below.</p>
 </div>
 <button aria-label="Close contact window" class="contact-close" data-close-contact="" type="button">×</button>
 </header>
@@ -100,7 +111,9 @@
 
 <div class="form-field form-message"><label for="contactMessage">A little about your project</label><textarea id="contactMessage" name="message" placeholder="What are you building? What would you like the video to do?" rows="3"></textarea></div>
 </div>
-<div class="contact-channel-heading"><h3>Choose where to talk</h3><p>You can also contact us directly without filling in the form.</p></div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="weform-honeypot">
+<button class="weform-send-btn" type="submit" data-send-message="">Send message</button>
+<div class="contact-channel-heading"><h3>Or reach us directly</h3><p>Prefer a chat? Pick a channel below.</p></div>
 <div class="contact-channels">
 <a class="contact-channel contact-channel--whatsapp" data-contact-channel="whatsapp" href="https://wa.me/8801638538012" rel="noopener noreferrer" target="_blank"><span aria-hidden="true" class="channel-symbol">◉</span><span class="channel-copy"><strong>WhatsApp</strong><small>Message us directly</small></span><span aria-hidden="true" class="channel-arrow">↗</span></a>
 <a class="contact-channel contact-channel--linkedin" data-contact-channel="linkedin" href="https://www.linkedin.com/in/shayertheone/" rel="noopener noreferrer" target="_blank"><span aria-hidden="true" class="channel-symbol">in</span><span class="channel-copy"><strong>LinkedIn</strong><small>Open our profile to DM</small></span><span aria-hidden="true" class="channel-arrow">↗</span></a>
@@ -116,5 +129,5 @@
 <a class="weform-bottom-link" href="index.html">Home</a>
 <a class="weform-bottom-link" href="index.html#featured-work">Work</a>
 <a class="weform-bottom-link" data-open-contact="message" href="index.html?contact=1">Contact</a>
-</nav><script defer="True" src="weform-v6.js"></script><script defer src="weform-v8.js"></script><script defer src="weform-v9.js"></script></body>
+</nav></body>
 </html>

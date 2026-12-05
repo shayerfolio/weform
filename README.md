@@ -75,3 +75,13 @@ Checked in in-memory Chromium at 1440×900, 1366×768, 1280×800, 1120×850, 820
 - The LinkedIn URL and WhatsApp number are inherited from the earlier configuration; **verify these before going live**.
 
 **Brand:** WeForm. Approved colors `#1D55E6`, `#2F8DFE`, `#36D7D9`, `#5DF7B2`, `#EAF8FF`, `#FFFFFF`, with navy text `#081637`; Sora typography.
+
+## File layout (Dec 2026 clean-up)
+
+- Each page now loads **one** stylesheet (`css/home.css` or `css/case-study.css`) and **one** script bundle (`js/home.js` or `js/case-study.js`), down from 16 CSS and 10 JS files.
+- The original layered files (V3–V10) live in `src/`. If you change one, run `node tools/build.mjs` to rebuild the bundles.
+- `config.js` and `weform-content.js` are unchanged and remain the only files you need for routine content edits.
+
+## Contact form
+
+The **Send message** button delivers enquiries straight to `contactEmail` through [FormSubmit](https://formsubmit.co) (no account or server needed). The very first message triggers a one-time **activation email** from FormSubmit to that inbox; click its link and every later enquiry arrives normally. WhatsApp, LinkedIn and Email buttons remain as alternatives.
