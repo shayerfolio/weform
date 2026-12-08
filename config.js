@@ -87,7 +87,7 @@ window.WEFORM_CONTENT = {
   whatsappNumber: "8801638538012", // international format, digits only
   socialLinks: {
   "instagram": "",
-  "linkedin": "https://www.linkedin.com/in/shayertheone/",
+  "linkedin": "https://www.linkedin.com/company/weformcreative/",
   "youtube": ""
 },
   // ===============================================================
