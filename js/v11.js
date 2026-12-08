@@ -145,7 +145,7 @@
   const phone = String(C.whatsappNumber || CFG.whatsapp || '').replace(/\D/g, '');
   const linkedIn = C.socialLinks?.linkedin || '';
   $$('[data-ch="email"]').forEach(a => a.href = 'mailto:' + email);
-  if (phone) $$('[data-ch="whatsapp"]').forEach(a => a.href = 'https://wa.me/' + phone);
+  if (phone) $$('[data-ch="whatsapp"]').forEach(a => a.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent("Hi WeForm! I'd like to talk about a video project."));
   if (linkedIn) $$('[data-ch="linkedin"],[data-linkedin]').forEach(a => a.href = linkedIn);
 
   const form = $('#contactForm'), status = $('#formStatus'), btn = form.querySelector('[type=submit]');
@@ -182,6 +182,19 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   toggle.addEventListener('click', () => { const o = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', o); });
   $$('.nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
+
+  /* ---------- WhatsApp nudge after 5s ---------- */
+  const nudge = $('[data-wa-nudge]');
+  let dismissed = false; try { dismissed = sessionStorage.getItem('wf-wa') === '1'; } catch {}
+  if (nudge && phone && !dismissed) {
+    setTimeout(() => {
+      if (contact.open || player.open) return;
+      nudge.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => nudge.classList.add('show')));
+    }, 5000);
+    const hide = () => { nudge.classList.remove('show'); setTimeout(() => nudge.hidden = true, 600); try { sessionStorage.setItem('wf-wa', '1'); } catch {} };
+    $('[data-wa-close]', nudge).addEventListener('click', hide);
+    $('.wa-card', nudge).addEventListener('click', () => setTimeout(hide, 300));
+  }
 
   /* ---------- scroll reveal ---------- */
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px' });
